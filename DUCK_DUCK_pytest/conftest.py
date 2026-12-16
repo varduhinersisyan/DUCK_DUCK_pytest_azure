@@ -23,11 +23,10 @@ def browser():
 
     try:
         driver = webdriver.Chrome(options=options)
+        yield driver
     except Exception as e:
         logging.error(f'Failed to set up driver: {e}')
         raise
-    try:
-        yield driver
     finally:
         driver.quit()
 
